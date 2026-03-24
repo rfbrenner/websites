@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal | Product Safety Advisors</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">Product Safety Advisors</a>
+      <nav class="main-nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="https://brenneronsafety.blog" target="_blank">Blog</a></li>
+          <li><a href="/podcast">Podcast</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/portal" class="active">Client Portal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="portal-login">
+      <div class="card">
+        <h1>Client Portal</h1>
+        <p class="subtitle">Access your reports and presentations.</p>
+
+        <div id="error-msg" class="error" style="display: none;">
+          Invalid password. Please try again.
+        </div>
+
+        <form action="/portal/login" method="POST">
+          <div class="form-group">
+            <label for="client">Client</label>
+            <select id="client" name="client" required>
+              <option value="">Select your organization...</option>
+              <option value="innovation-line">Innovation Line</option>
+              <option value="id-me-promotions">ID Me Promotions</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+        </form>
+
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-light);">
+          If you need access credentials, please contact <a href="mailto:rick.brenner@productsafetyadvisors.com">rick.brenner@productsafetyadvisors.com</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer simple">
+    <div class="container">
+      <p>&copy; 2026 Product Safety Advisors. All rights reserved.</p>
+      <p>Product Safety Advisors is a d/b/a of RFBrenner LLC</p>
+    </div>
+  </footer>
+
+  <script src="/shared/js/nav.js"></script>
+  <script>
+    if (window.location.search.includes('error=1')) {
+      document.getElementById('error-msg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

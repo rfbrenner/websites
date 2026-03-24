@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Product Safety Advisors</title>
+  <meta name="description" content="Contact Product Safety Advisors for consumer product safety consulting. Offices in New York and Washington DC.">
+  <meta property="og:title" content="Contact | Product Safety Advisors">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">Product Safety Advisors</a>
+      <nav class="main-nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="https://brenneronsafety.blog" target="_blank">Blog</a></li>
+          <li><a href="/podcast">Podcast</a></li>
+          <li><a href="/contact" class="active">Contact</a></li>
+          <li><a href="/portal">Client Portal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 4rem 2rem;">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>New York | Washington DC | <a href="mailto:info@productsafetyadvisors.com" style="color: #fff; text-decoration: underline;">info@productsafetyadvisors.com</a></p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Rick Brenner</h3>
+            <p style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--color-text-light); margin-bottom: 1rem;">President</p>
+            <p>141 E Boston Post Road<br>Mamaroneck, NY 10543</p>
+            <p><strong>(914) 200-1200</strong></p>
+            <p><a href="mailto:rick.brenner@productsafetyadvisors.com">rick.brenner@productsafetyadvisors.com</a></p>
+            <p style="margin-top: 1rem;"><a href="https://linkedin.com/in/rfbrenner" target="_blank">LinkedIn</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Neal Cohen</h3>
+            <p style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--color-text-light); margin-bottom: 1rem;">Senior Director</p>
+            <p>6930 Carroll Avenue, Suite 423<br>Takoma Park, MD 20912</p>
+            <p><strong>(301) 658-2424</strong></p>
+            <p><a href="mailto:neal.cohen@productsafetyadvisors.com">neal.cohen@productsafetyadvisors.com</a></p>
+            <p style="margin-top: 1rem;"><a href="https://linkedin.com/in/nealscohen" target="_blank">LinkedIn</a></p>
+          </div>
+        </div>
+
+        <div class="contact-form" id="contact-form">
+          <h2 style="color: var(--color-accent); margin-bottom: 1.5rem;">Send Us a Message</h2>
+          <div id="success-msg" class="success-message" style="display: none;">
+            Thank you for your message. We will get back to you shortly.
+          </div>
+          <form action="/contact" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-col">
+        <h4>Rick Brenner</h4>
+        <p>President</p>
+        <p>(914) 200-1200</p>
+        <p><a href="mailto:rick.brenner@productsafetyadvisors.com">rick.brenner@productsafetyadvisors.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Neal Cohen</h4>
+        <p>Senior Director</p>
+        <p>(301) 658-2424</p>
+        <p><a href="mailto:neal.cohen@productsafetyadvisors.com">neal.cohen@productsafetyadvisors.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul class="footer-social">
+          <li><a href="https://linkedin.com/in/rfbrenner" target="_blank">LinkedIn (Rick)</a></li>
+          <li><a href="https://linkedin.com/in/nealscohen" target="_blank">LinkedIn (Neal)</a></li>
+        </ul>
+        <p style="margin-top: 1rem;"><a href="mailto:info@productsafetyadvisors.com">info@productsafetyadvisors.com</a></p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Product Safety Advisors. All rights reserved.</p>
+        <p>Product Safety Advisors is a d/b/a of RFBrenner LLC</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/shared/js/nav.js"></script>
+  <script>
+    // Show success message if redirected after form submit
+    if (window.location.search.includes('sent=1')) {
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('contact-form').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

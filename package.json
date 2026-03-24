@@ -1,0 +1,19 @@
+{
+  "name": "rfbrenner-websites",
+  "version": "1.0.0",
+  "description": "Multi-site web application for RFBrenner LLC properties",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["product-safety", "consulting", "expert-witness"],
+  "author": "Rick Brenner",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3"
+  }
+}

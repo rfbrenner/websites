@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation Line Inc — EcoVadis Improvement Plan | Product Safety Advisors</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal-900: #0d4f4f;
+  --teal-800: #0f5f5f;
+  --teal-700: #117070;
+  --teal-600: #148585;
+  --teal-500: #179999;
+  --teal-400: #20b2aa;
+  --teal-300: #5ccec8;
+  --teal-200: #99e0dc;
+  --teal-100: #ccf0ee;
+  --teal-50: #e8f8f7;
+  --blue-900: #0c2d5e;
+  --blue-800: #10387a;
+  --blue-700: #1a4d9e;
+  --blue-600: #1e5bb8;
+  --blue-500: #2563eb;
+  --blue-400: #4a80f0;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --slate-900: #1a2332;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+  --red-600: #dc2626;
+  --red-100: #fee2e2;
+  --red-50: #fef2f2;
+  --orange-600: #ea580c;
+  --orange-100: #ffedd5;
+  --orange-50: #fff7ed;
+  --yellow-600: #ca8a04;
+  --yellow-100: #fef9c3;
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --green-50: #f0fdf4;
+  --amber-500: #f59e0b;
+  --amber-100: #fef3c7;
+  --slide-width: 1024px;
+  --slide-height: 640px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--slate-100) 0%, var(--teal-50) 100%);
+  color: var(--slate-800);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.slide-container {
+  position: relative;
+  width: var(--slide-width);
+  height: var(--slide-height);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 20px 60px rgba(13,79,79,0.15), 0 4px 20px rgba(0,0,0,0.08);
+  border-radius: 12px;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide::-webkit-scrollbar { width: 6px; }
+.slide::-webkit-scrollbar-track { background: transparent; }
+.slide::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 3px; }
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--slide-width);
+  margin-top: 16px;
+  padding: 0 8px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn.prev { background: var(--slate-200); color: var(--slate-700); }
+.nav-btn.prev:hover { background: var(--slate-300); }
+.nav-btn.next { background: linear-gradient(135deg, var(--teal-600), var(--teal-700)); color: white; }
+.nav-btn.next:hover { background: linear-gradient(135deg, var(--teal-500), var(--teal-600)); }
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+.slide-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.slide-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--slate-300);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.slide-dot.active {
+  background: var(--teal-600);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.slide-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-500);
+  min-width: 80px;
+  text-align: center;
+}
+
+/* ===== SLIDE STYLES ===== */
+
+/* Title Slide */
+.title-slide {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(160deg, var(--teal-800) 0%, var(--blue-900) 55%, var(--slate-900) 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.title-slide::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(32,178,170,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.title-slide::after {
+  content: '';
+  position: absolute;
+  bottom: -150px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.title-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.psa-logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--teal-300);
+}
+
+.confidential-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal-400);
+  background: rgba(32,178,170,0.12);
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(32,178,170,0.2);
+}
+
+.title-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.title-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-300);
+  margin-bottom: 16px;
+}
+
+.title-main {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--teal-200) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.title-subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--slate-300);
+  line-height: 1.5;
+  max-width: 600px;
+}
+
+.title-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 48px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.title-meta {
+  font-size: 12px;
+  color: var(--slate-400);
+  line-height: 1.6;
+}
+
+.title-score-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.06);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.score-num {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--teal-300);
+}
+
+.score-label {
+  font-size: 11px;
+  color: var(--slate-400);
+  line-height: 1.4;
+}
+
+/* Content Slides */
+.content-slide {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px 16px;
+  border-bottom: 1px solid var(--slate-200);
+  flex-shrink: 0;
+  background: var(--white);
+}
+
+.slide-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.slide-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.slide-icon.teal { background: var(--teal-50); color: var(--teal-700); }
+.slide-icon.blue { background: var(--blue-50); color: var(--blue-700); }
+.slide-icon.red { background: var(--red-50); color: var(--red-600); }
+.slide-icon.green { background: var(--green-50); color: var(--green-700); }
+.slide-icon.orange { background: var(--orange-50); color: var(--orange-600); }
+
+.slide-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--slate-800);
+}
+
+.slide-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.badge-psa {
+  background: var(--teal-50);
+  color: var(--teal-700);
+  border: 1px solid var(--teal-200);
+}
+
+.slide-body {
+  flex: 1;
+  padding: 20px 40px 20px;
+  overflow-y: auto;
+}
+
+.slide-body::-webkit-scrollbar { width: 5px; }
+.slide-body::-webkit-scrollbar-track { background: transparent; }
+.slide-body::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 3px; }
+
+/* Citation boxes */
+.citation {
+  background: var(--blue-50);
+  border-left: 3px solid var(--blue-500);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin: 10px 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--blue-900);
+}
+
+.citation strong {
+  color: var(--blue-700);
+  font-weight: 700;
+}
+
+.citation.green-cite {
+  background: var(--green-50);
+  border-left-color: var(--green-600);
+  color: var(--green-700);
+}
+
+.citation.orange-cite {
+  background: var(--orange-50);
+  border-left-color: var(--orange-600);
+  color: #7c2d12;
+}
+
+.citation.teal-cite {
+  background: var(--teal-50);
+  border-left-color: var(--teal-600);
+  color: var(--teal-900);
+}
+
+/* Score cards */
+.score-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.score-card {
+  background: var(--slate-50);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  border: 1px solid var(--slate-200);
+  transition: transform 0.2s;
+}
+
+.score-card:hover { transform: translateY(-2px); }
+
+.score-card .sc-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--slate-500);
+  margin-bottom: 6px;
+}
+
+.score-card .sc-value {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.score-card .sc-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--slate-200);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.score-card .sc-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.score-card .sc-impact {
+  font-size: 9px;
+  font-weight: 600;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sc-env .sc-value { color: var(--green-700); }
+.sc-env .sc-bar-fill { background: var(--green-600); }
+.sc-lhr .sc-value { color: var(--orange-600); }
+.sc-lhr .sc-bar-fill { background: var(--orange-600); }
+.sc-eth .sc-value { color: var(--red-600); }
+.sc-eth .sc-bar-fill { background: var(--red-600); }
+.sc-sp .sc-value { color: var(--teal-700); }
+.sc-sp .sc-bar-fill { background: var(--teal-600); }
+
+/* Two-column layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* Indicator matrix */
+.indicator-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin: 8px 0;
+}
+
+.indicator-table th {
+  background: var(--slate-100);
+  font-weight: 700;
+  padding: 8px 10px;
+  text-align: center;
+  color: var(--slate-700);
+  border-bottom: 2px solid var(--slate-300);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.indicator-table th:first-child { text-align: left; }
+
+.indicator-table td {
+  padding: 7px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--slate-200);
+  font-weight: 600;
+}
+
+.indicator-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.indicator-table tr:hover { background: var(--slate-50); }
+
+.cell-0 { color: var(--red-600); background: var(--red-50); font-weight: 700 !important; }
+.cell-25 { color: var(--orange-600); background: var(--orange-50); }
+.cell-50 { color: var(--yellow-600); background: var(--yellow-100); }
+.cell-75 { color: var(--green-700); background: var(--green-50); }
+.cell-100 { color: var(--green-700); background: var(--green-100); }
+.cell-na { color: var(--slate-400); font-style: italic; font-weight: 400 !important; }
+
+/* Info boxes */
+.info-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.info-box.teal { background: var(--teal-50); border: 1px solid var(--teal-200); color: var(--teal-900); }
+.info-box.blue { background: var(--blue-50); border: 1px solid rgba(37,99,235,0.15); color: var(--blue-900); }
+.info-box.green { background: var(--green-50); border: 1px solid rgba(22,163,74,0.15); color: #14532d; }
+.info-box.orange { background: var(--orange-50); border: 1px solid rgba(234,88,12,0.15); color: #7c2d12; }
+.info-box.red { background: var(--red-50); border: 1px solid rgba(220,38,38,0.15); color: #7f1d1d; }
+.info-box.slate { background: var(--slate-50); border: 1px solid var(--slate-200); color: var(--slate-700); }
+
+.info-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Lists */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  padding: 5px 0 5px 22px;
+  position: relative;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--slate-700);
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 9px;
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  border: 2px solid var(--teal-500);
+}
+.checklist li.done::before {
+  background: var(--teal-500);
+  border-color: var(--teal-500);
+}
+.checklist li.done::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 12px;
+  width: 6px; height: 3px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg);
+}
+
+/* Priority tags */
+.priority-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.priority-tag.high { background: var(--red-100); color: var(--red-600); }
+.priority-tag.medium { background: var(--orange-100); color: var(--orange-600); }
+.priority-tag.low { background: var(--green-100); color: var(--green-700); }
+
+/* Action items */
+.action-item {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 6px 0;
+  transition: all 0.2s;
+}
+
+.action-item:hover { border-color: var(--teal-300); background: var(--teal-50); }
+
+.action-item h4 {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--slate-800);
+  margin-bottom: 4px;
+}
+
+.action-item p {
+  font-size: 11.5px;
+  color: var(--slate-600);
+  line-height: 1.5;
+}
+
+.action-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Weight diagram */
+.weight-bar {
+  display: flex;
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.weight-bar div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+}
+
+/* Section headings */
+.section-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--slate-800);
+  margin: 14px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--teal-200);
+}
+
+.section-heading:first-child { margin-top: 0; }
+
+.sub-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate-700);
+  margin: 10px 0 6px;
+}
+
+/* Roadmap timeline */
+.roadmap-phase {
+  border-left: 3px solid var(--teal-400);
+  padding: 10px 0 10px 18px;
+  margin-left: 12px;
+  position: relative;
+}
+
+.roadmap-phase::before {
+  content: '';
+  position: absolute;
+  left: -8px; top: 14px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--teal-500);
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--teal-300);
+}
+
+.roadmap-phase h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-800);
+  margin-bottom: 4px;
+}
+
+.roadmap-phase p {
+  font-size: 11.5px;
+  color: var(--slate-600);
+  line-height: 1.5;
+}
+
+/* Compact table */
+.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin: 6px 0;
+}
+
+.compact-table th {
+  background: var(--slate-100);
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--slate-600);
+  border-bottom: 2px solid var(--slate-300);
+}
+
+.compact-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--slate-200);
+  color: var(--slate-700);
+}
+
+.compact-table tr:hover { background: var(--slate-50); }
+
+/* Footer */
+.slide-footer {
+  padding: 8px 40px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--slate-400);
+  flex-shrink: 0;
+  background: var(--slate-50);
+}
+
+/* Score gauge */
+.gauge-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.gauge-ring {
+  width: 90px;
+  height: 90px;
+  position: relative;
+}
+
+.gauge-ring svg { transform: rotate(-90deg); }
+
+.gauge-ring .gauge-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.gauge-ring .gauge-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--teal-700);
+  display: block;
+  line-height: 1;
+}
+
+.gauge-ring .gauge-lbl {
+  font-size: 9px;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Activated issues compact */
+.issue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.issue-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.issue-item.activated { background: var(--green-50); color: var(--green-700); }
+.issue-item.non-activated { background: var(--slate-50); color: var(--slate-400); text-decoration: line-through; }
+
+.issue-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.issue-dot.on { background: var(--green-600); }
+.issue-dot.off { background: var(--slate-300); }
+
+/* Impact dots */
+.impact-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.impact-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+
+.impact-dot.filled { background: var(--teal-600); }
+.impact-dot.empty { background: var(--slate-200); }
+
+/* Arrow */
+.arrow-right {
+  display: inline-block;
+  color: var(--teal-500);
+  font-weight: 700;
+  margin: 0 4px;
+}
+
+/* Highlight number */
+.highlight-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--teal-700);
+  line-height: 1;
+}
+
+p { font-size: 12.5px; line-height: 1.6; color: var(--slate-600); }
+strong { color: var(--slate-800); }
+
+/* Keyboard hint */
+.kb-hint {
+  position: fixed;
+  bottom: 8px;
+  right: 16px;
+  font-size: 10px;
+  color: var(--slate-400);
+  background: var(--white);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--slate-200);
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin: 4px 0;
+}
+.mini-table th {
+  background: var(--slate-100);
+  padding: 5px 8px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--slate-600);
+  border-bottom: 1px solid var(--slate-300);
+}
+.mini-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+/* Sample template badge */
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--teal-700);
+  background: var(--teal-50);
+  border: 1px solid var(--teal-200);
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 6px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.sample-badge:hover {
+  background: var(--teal-200);
+  color: var(--teal-900);
+  border-color: var(--teal-400);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(13,79,79,0.15);
+}
+
+/* Template modal overlay */
+.template-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(13,35,50,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.template-modal-overlay.active {
+  display: flex;
+}
+.template-modal {
+  background: var(--white);
+  border-radius: 14px;
+  width: 620px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  position: relative;
+}
+.template-modal::-webkit-scrollbar { width: 6px; }
+.template-modal::-webkit-scrollbar-track { background: transparent; }
+.template-modal::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 3px; }
+.template-modal-header {
+  background: linear-gradient(135deg, var(--teal-700), var(--blue-900));
+  padding: 18px 24px;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.template-modal-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--teal-200);
+}
+.template-modal-close {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+.template-modal-close:hover {
+  background: rgba(255,255,255,0.25);
+}
+.template-modal-title {
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 0 24px 16px;
+  background: linear-gradient(135deg, var(--teal-700), var(--blue-900));
+}
+.template-modal-body {
+  padding: 20px 24px 24px;
+}
+.template-section {
+  margin-bottom: 14px;
+}
+.template-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  margin-bottom: 5px;
+}
+.template-section-content {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--slate-700);
+}
+.template-section-content ul {
+  list-style: none;
+  padding: 0;
+}
+.template-section-content ul li {
+  padding: 3px 0 3px 18px;
+  position: relative;
+}
+.template-section-content ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--teal-200);
+  border: 1.5px solid var(--teal-500);
+}
+.template-meta-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.template-meta-item {
+  flex: 1;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.template-meta-item .meta-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--slate-500);
+  margin-bottom: 3px;
+}
+.template-meta-item .meta-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-700);
+}
+.template-cite {
+  background: var(--blue-50);
+  border-left: 3px solid var(--blue-500);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--blue-900);
+  margin-top: 14px;
+}
+.template-cite strong {
+  color: var(--blue-700);
+}
+</style>
+</head>
+<body>
+
+<div class="slide-container" id="slideContainer">
+
+<!-- ============================================ -->
+<!-- SLIDE 1: TITLE -->
+<!-- ============================================ -->
+<div class="slide active" id="slide-1">
+<div class="title-slide">
+  <div class="title-top-bar">
+    <div class="psa-logo"><img src="data:image/png;base64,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" alt="Product Safety Advisors" style="height:40px;width:auto;"></div>
+    <div class="confidential-badge">Confidential</div>
+  </div>
+  <div class="title-content">
+    <div class="title-eyebrow">EcoVadis Improvement Strategy</div>
+    <div class="title-main">Innovation Line Inc.<br>Path to Silver</div>
+    <div class="title-subtitle">A data-driven plan to raise your EcoVadis score from 52 to 65+, prioritized by what EcoVadis actually weights most heavily.</div>
+  </div>
+  <div class="title-bottom">
+    <div class="title-meta">
+      Prepared for Innovation Line Management<br>
+      March 2026 &middot; Product Safety Advisors
+    </div>
+    <div class="title-score-preview">
+      <div class="score-num">52</div>
+      <div class="score-label">Current Score<br><strong style="color:var(--teal-300)">Target: 65+</strong></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 2: CURRENT SCORE OVERVIEW -->
+<!-- ============================================ -->
+<div class="slide" id="slide-2">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon teal">&#x1f4ca;</div>
+      <div class="slide-title">Current Score Overview</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div style="display:flex;gap:20px;align-items:flex-start;">
+      <div class="gauge-container" style="flex-shrink:0;">
+        <div class="gauge-ring">
+          <svg width="90" height="90" viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="38" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+            <circle cx="45" cy="45" r="38" fill="none" stroke="#148585" stroke-width="7"
+              stroke-dasharray="${2 * Math.PI * 38}" stroke-dashoffset="${2 * Math.PI * 38 * (1 - 0.52)}"
+              stroke-linecap="round" style="stroke-dasharray:238.76;stroke-dashoffset:114.6"/>
+          </svg>
+          <div class="gauge-text">
+            <span class="gauge-num">52</span>
+            <span class="gauge-lbl">of 100</span>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1;">
+        <p style="margin-bottom:6px;"><strong>Innovation Line Inc.</strong> &middot; Non-specialized wholesale trade &middot; Medium (129 employees) &middot; Los Angeles, CA</p>
+        <p>First EcoVadis assessment published June 2025. Current badge: <strong>Committed</strong> (40th percentile). Performance tier: <strong>Good</strong> (45-64 range).</p>
+      </div>
+    </div>
+
+    <div class="score-card-grid">
+      <div class="score-card sc-env">
+        <div class="sc-label">Environment</div>
+        <div class="sc-value">63</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:63%"></div></div>
+        <div class="sc-impact" style="color:var(--slate-500)">Medium Weight <span class="impact-dots"><span class="impact-dot filled"></span><span class="impact-dot filled"></span><span class="impact-dot empty"></span><span class="impact-dot empty"></span></span></div>
+      </div>
+      <div class="score-card sc-lhr">
+        <div class="sc-label">Labor &amp; Human Rights</div>
+        <div class="sc-value">42</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:42%"></div></div>
+        <div class="sc-impact" style="color:var(--red-600)">High Weight <span class="impact-dots"><span class="impact-dot filled"></span><span class="impact-dot filled"></span><span class="impact-dot filled"></span><span class="impact-dot filled"></span></span></div>
+      </div>
+      <div class="score-card sc-eth">
+        <div class="sc-label">Ethics</div>
+        <div class="sc-value">34</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:34%"></div></div>
+        <div class="sc-impact" style="color:var(--slate-500)">Low Weight <span class="impact-dots"><span class="impact-dot filled"></span><span class="impact-dot empty"></span><span class="impact-dot empty"></span><span class="impact-dot empty"></span></span></div>
+      </div>
+      <div class="score-card sc-sp">
+        <div class="sc-label">Sust. Procurement</div>
+        <div class="sc-value">62</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:62%"></div></div>
+        <div class="sc-impact" style="color:var(--red-600)">High Weight <span class="impact-dots"><span class="impact-dot filled"></span><span class="impact-dot filled"></span><span class="impact-dot filled"></span><span class="impact-dot filled"></span></span></div>
+      </div>
+    </div>
+
+    <div class="citation">
+      <strong>Source: EcoVadis Industry Risk Profile, "Non-Specialized Wholesale Trade" (Mar 2026), pp. 1, 4, 9, 11.</strong>
+      EcoVadis assigns importance weights per theme based on industry. For wholesale trade: Labor &amp; Human Rights = <strong>High</strong>, Sustainable Procurement = <strong>High</strong>, Environment = <strong>Medium</strong>, Ethics = <strong>Medium</strong>. This means L&amp;HR (42) and SP (62) disproportionately drive the overall score.
+    </div>
+
+    <div class="info-box orange" style="margin-top:8px;">
+      <h4>Key Insight</h4>
+      Innovation Line's weakest theme (L&amp;HR at 42) carries the <strong>highest industry weight</strong>. Fixing Labor &amp; Human Rights will move the overall score more than any other single action.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 3: HOW ECOVADIS SCORES -->
+<!-- ============================================ -->
+<div class="slide" id="slide-3">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon blue">&#x2696;</div>
+      <div class="slide-title">How EcoVadis Calculates Your Score</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:8px;">EcoVadis evaluates sustainability through three management layers and seven indicators. Understanding the <strong>weights</strong> tells you exactly where effort pays off most.</p>
+
+    <div class="section-heading">The P-A-R Weight Structure</div>
+
+    <div class="weight-bar">
+      <div style="width:25%;background:linear-gradient(135deg,#1e5bb8,#2563eb);">Policies 25%</div>
+      <div style="width:40%;background:linear-gradient(135deg,#117070,#148585);">Actions 40%</div>
+      <div style="width:35%;background:linear-gradient(135deg,#0c2d5e,#10387a);">Results 35%</div>
+    </div>
+
+    <div class="citation">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 8 &mdash; "Scoring and Weight of Management Indicators."</strong>
+      "Scoring of each theme is based on a company's performance on seven management indicators across three management layers: Policies, Actions, and Results." Policies = 25%, Actions = 40%, Results = 35%.
+    </div>
+
+    <div class="section-heading">Seven Indicators and Their Sub-Weights</div>
+
+    <div class="three-col">
+      <div class="info-box blue">
+        <h4>POLICIES (25%)</h4>
+        <p style="font-size:11px;margin:4px 0;"><strong>Policies:</strong> 80% of layer<br>Objectives, targets, governance</p>
+        <p style="font-size:11px;margin:4px 0;"><strong>Endorsements:</strong> 20% of layer<br>UN Global Compact, SBTi, etc.</p>
+      </div>
+      <div class="info-box teal">
+        <h4>ACTIONS (40%)</h4>
+        <p style="font-size:11px;margin:4px 0;"><strong>Measures:</strong> 60% of layer<br>Procedures, training, equipment</p>
+        <p style="font-size:11px;margin:4px 0;"><strong>Certifications:</strong> 40% of layer<br>ISO certs, third-party audits</p>
+        <p style="font-size:11px;margin:4px 0;"><strong>Coverage:</strong> Multiplying factor<br>Deployment across company</p>
+      </div>
+      <div class="info-box slate">
+        <h4>RESULTS (35%)</h4>
+        <p style="font-size:11px;margin:4px 0;"><strong>Reporting:</strong> 40% of layer<br>KPIs, metrics, disclosures</p>
+        <p style="font-size:11px;margin:4px 0;"><strong>360&deg; Watch:</strong> 60% of layer<br>External scanning, NGOs, regulators</p>
+      </div>
+    </div>
+
+    <div class="citation green-cite" style="margin-top:10px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 8.</strong>
+      Within Actions (40%): Measures carry 60% and Certifications carry 40%. Within Results (35%): 360&deg; Watch carries 60% and Reporting carries 40%. <strong>This means Measures (24% of total) and 360&deg; Watch (21% of total) are the two single most influential indicators.</strong>
+    </div>
+
+    <div class="info-box teal" style="margin-top:8px;">
+      <h4>What This Means for Innovation Line</h4>
+      <strong>Actions carry 40% of your theme score.</strong> Having programs in place (Measures) and getting certified (Certifications) matters nearly twice as much as writing policies. Innovation Line's Measures are strong (75 in Environment and L&amp;HR) but Reporting is near zero everywhere &mdash; fixing Reporting alone could lift each theme score significantly.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 4: INDUSTRY-SPECIFIC ACTIVATED ISSUES -->
+<!-- ============================================ -->
+<div class="slide" id="slide-4">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon green">&#x1f3ed;</div>
+      <div class="slide-title">Your Industry: What EcoVadis Activates</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:8px;">EcoVadis tailors assessments by industry. For <strong>"Non-specialized wholesale trade,"</strong> certain sustainability issues are <strong>activated</strong> (scored) and others are <strong>non-activated</strong> (not scored). Focus only on what is activated.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="section-heading">Environment (Medium Importance)</div>
+        <div class="issue-grid">
+          <div class="issue-item activated"><div class="issue-dot on"></div>Energy Consumption &amp; GHGs</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Materials, Chemicals &amp; Waste</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Customer Health &amp; Safety</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Environmental Services &amp; Advocacy</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Water</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Biodiversity</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Air Pollution</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Product Use</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Product End-of-Life</div>
+        </div>
+
+        <div class="section-heading">Ethics (Medium Importance)</div>
+        <div class="issue-grid">
+          <div class="issue-item activated"><div class="issue-dot on"></div>Corruption</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Responsible Info. Management</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Anticompetitive Practices</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-heading">Labor &amp; Human Rights (High Importance)</div>
+        <div class="issue-grid">
+          <div class="issue-item activated"><div class="issue-dot on"></div>Employee Health &amp; Safety</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Working Conditions</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Social Dialogue</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Career Mgmt &amp; Training</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Discrimination &amp; Harassment</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Child/Forced Labor/Trafficking</div>
+          <div class="issue-item non-activated"><div class="issue-dot off"></div>Ext. Stakeholder Human Rights</div>
+        </div>
+
+        <div class="section-heading">Sustainable Procurement (High Importance)</div>
+        <div class="issue-grid">
+          <div class="issue-item activated"><div class="issue-dot on"></div>Supplier Environmental Practices</div>
+          <div class="issue-item activated"><div class="issue-dot on"></div>Supplier Social Practices</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="citation" style="margin-top:10px;">
+      <strong>Source: EcoVadis Industry Risk Profile, "Non-Specialized Wholesale Trade" (Mar 2026), pp. 1-11.</strong>
+      Of 21 possible sustainability criteria, <strong>13 are activated</strong> for Innovation Line's industry classification. Non-activated issues (Water, Biodiversity, Air Pollution, Product Use, Product End-of-Life, Child/Forced Labor, External Stakeholder HR, Anticompetitive Practices) are not scored &mdash; do not invest effort there.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 5: SEVEN-INDICATOR MATRIX -->
+<!-- ============================================ -->
+<div class="slide" id="slide-5">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon red">&#x1f50d;</div>
+      <div class="slide-title">Your Indicator Matrix: Where the Zeros Are</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:8px;">This is the complete 7&times;4 breakdown. <strong>Red cells (0) are your biggest opportunities</strong> &mdash; each zero is a floor you can only go up from.</p>
+
+    <table class="indicator-table">
+      <thead>
+        <tr>
+          <th style="width:22%">Indicator</th>
+          <th style="width:10%">Weight</th>
+          <th style="width:17%">Environment</th>
+          <th style="width:17%">Labor &amp; HR</th>
+          <th style="width:17%">Ethics</th>
+          <th style="width:17%">Sust. Procurement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Policies</strong></td>
+          <td>80% of 25%</td>
+          <td class="cell-50">50</td>
+          <td class="cell-25">25</td>
+          <td class="cell-25">25</td>
+          <td class="cell-75">75</td>
+        </tr>
+        <tr>
+          <td><strong>Endorsements</strong></td>
+          <td>20% of 25%</td>
+          <td class="cell-0">0</td>
+          <td class="cell-0">0</td>
+          <td class="cell-0">0</td>
+          <td class="cell-0">0</td>
+        </tr>
+        <tr>
+          <td><strong>Measures</strong></td>
+          <td>60% of 40%</td>
+          <td class="cell-75">75</td>
+          <td class="cell-75">75</td>
+          <td class="cell-0">0</td>
+          <td class="cell-50">50</td>
+        </tr>
+        <tr>
+          <td><strong>Certifications</strong></td>
+          <td>40% of 40%</td>
+          <td class="cell-25">25</td>
+          <td class="cell-0">0</td>
+          <td class="cell-0">0</td>
+          <td class="cell-25">25</td>
+        </tr>
+        <tr>
+          <td><strong>Coverage</strong></td>
+          <td>Multiplier</td>
+          <td class="cell-na">N/A</td>
+          <td class="cell-na">N/A</td>
+          <td class="cell-na">N/A</td>
+          <td class="cell-na">N/A</td>
+        </tr>
+        <tr>
+          <td><strong>Reporting</strong></td>
+          <td>40% of 35%</td>
+          <td class="cell-25">25</td>
+          <td class="cell-0">0</td>
+          <td class="cell-0">0</td>
+          <td class="cell-0">0</td>
+        </tr>
+        <tr>
+          <td><strong>360&deg; Watch</strong></td>
+          <td>60% of 35%</td>
+          <td class="cell-75">75</td>
+          <td class="cell-25">25</td>
+          <td class="cell-75">75</td>
+          <td class="cell-75">75</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="two-col" style="margin-top:8px;">
+      <div class="info-box red">
+        <h4>10 Indicators at Zero</h4>
+        <p style="font-size:11px;">All 4 Endorsements (low weight, lower priority), Ethics Measures (0 &mdash; devastating at high weight), Ethics &amp; L&amp;HR Certifications (0), L&amp;HR Reporting (0), Ethics Reporting (0), SP Reporting (0). Each zero that moves to even 25 produces measurable score improvement.</p>
+      </div>
+      <div class="info-box green">
+        <h4>Pattern: Doing, Not Documenting</h4>
+        <p style="font-size:11px;">Innovation Line has strong <strong>Measures</strong> (75 in Environment and L&amp;HR) &mdash; you are doing the right things. But <strong>Reporting is at zero</strong> in 3 of 4 themes. This is a documentation problem, not a practices problem. The path forward is to <strong>prove what you already do</strong>.</p>
+      </div>
+    </div>
+
+    <div class="citation" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 6.</strong>
+      Each indicator is scored 0-100 in increments of 25: Insufficient (0), Partial (25), Good (50), Advanced (75), Outstanding (100). Moving from 0 to 25 in a high-weight indicator produces the largest marginal score improvement.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 6: WEIGHT IMPACT ANALYSIS -->
+<!-- ============================================ -->
+<div class="slide" id="slide-6">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon teal">&#x1f3af;</div>
+      <div class="slide-title">What Moves the Score Most?</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:8px;">Combining EcoVadis P-A-R weights with Innovation Line's current zeros, here are the highest-impact moves ranked by actual score impact.</p>
+
+    <div class="section-heading">Effective Weight of Each Indicator (% of Total Theme Score)</div>
+    <table class="compact-table">
+      <thead>
+        <tr><th>Indicator</th><th>Layer</th><th>Layer Weight</th><th>Sub-Weight</th><th>Effective Weight</th><th>Why It Matters</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Measures</strong></td><td>Actions</td><td>40%</td><td>60%</td><td style="font-weight:800;color:var(--teal-700);">24%</td><td>Largest single indicator. IL strong here (75) except Ethics (0)</td></tr>
+        <tr><td><strong>360&deg; Watch</strong></td><td>Results</td><td>35%</td><td>60%</td><td style="font-weight:800;color:var(--teal-700);">21%</td><td>External scanning. IL cannot directly control, but can remediate findings</td></tr>
+        <tr><td><strong>Policies</strong></td><td>Policies</td><td>25%</td><td>80%</td><td style="font-weight:800;color:var(--blue-700);">20%</td><td>Detailed policies needed in Ethics and L&amp;HR</td></tr>
+        <tr><td><strong>Certifications</strong></td><td>Actions</td><td>40%</td><td>40%</td><td style="font-weight:800;color:var(--blue-700);">16%</td><td>ISO 14001, ISO 45001, third-party audits</td></tr>
+        <tr><td><strong>Reporting</strong></td><td>Results</td><td>35%</td><td>40%</td><td style="font-weight:800;color:var(--blue-700);">14%</td><td>IL at 0 in three themes &mdash; huge upside</td></tr>
+        <tr><td><strong>Endorsements</strong></td><td>Policies</td><td>25%</td><td>20%</td><td>5%</td><td>Low weight, but IL at 0 across the board</td></tr>
+      </tbody>
+    </table>
+
+    <div class="citation" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 8.</strong>
+      Actions (40%) = Measures (60%) + Certifications (40%) + Coverage (multiplier). Results (35%) = Reporting (40%) + 360&deg; Watch (60%). Policies (25%) = Policies (80%) + Endorsements (20%). These weights are constant across all themes.
+    </div>
+
+    <div class="section-heading" style="margin-top:12px;">Top 5 Highest-Impact Moves for Innovation Line</div>
+    <div class="two-col">
+      <div>
+        <div class="action-item">
+          <h4>1. Ethics Measures: 0 <span class="arrow-right">&rarr;</span> 25-50</h4>
+          <p>Corruption risk assessment + info security risk assessment + whistleblower procedure. <strong>Effective weight: 24% of Ethics theme.</strong></p>
+          <div class="action-meta"><span class="priority-tag high">Critical</span><span style="font-size:10px;color:var(--slate-500)">Est. +8-12 pts on Ethics</span></div>
+        </div>
+        <div class="action-item">
+          <h4>2. L&amp;HR Reporting: 0 <span class="arrow-right">&rarr;</span> 50</h4>
+          <p>Create branded report with training hours, accident rates, injury data. <strong>Effective weight: 14% of L&amp;HR theme.</strong></p>
+          <div class="action-meta"><span class="priority-tag high">Critical</span><span style="font-size:10px;color:var(--slate-500)">Est. +7-8 pts on L&amp;HR</span></div>
+        </div>
+        <div class="action-item">
+          <h4>3. Ethics Reporting: 0 <span class="arrow-right">&rarr;</span> 50</h4>
+          <p>Produce ethics report with KPIs. <strong>Effective weight: 14% of Ethics theme.</strong></p>
+          <div class="action-meta"><span class="priority-tag high">Critical</span><span style="font-size:10px;color:var(--slate-500)">Est. +7 pts on Ethics</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="action-item">
+          <h4>4. SP Reporting: 0 <span class="arrow-right">&rarr;</span> 50</h4>
+          <p>Supplier assessment data, conflict minerals statement, Scope 3 upstream. <strong>Effective weight: 14% of SP theme.</strong></p>
+          <div class="action-meta"><span class="priority-tag high">High</span><span style="font-size:10px;color:var(--slate-500)">Est. +5-7 pts on SP</span></div>
+        </div>
+        <div class="action-item">
+          <h4>5. L&amp;HR Policies: 25 <span class="arrow-right">&rarr;</span> 50</h4>
+          <p>Add detail on career management, social dialogue, working conditions. <strong>Effective weight: 20% of L&amp;HR theme.</strong></p>
+          <div class="action-meta"><span class="priority-tag medium">Medium</span><span style="font-size:10px;color:var(--slate-500)">Est. +5 pts on L&amp;HR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 7: LABOR & HUMAN RIGHTS DEEP DIVE -->
+<!-- ============================================ -->
+<div class="slide" id="slide-7">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon orange">&#x1f6e1;</div>
+      <div class="slide-title">Labor &amp; Human Rights: 42 &rarr; 58+</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div class="info-box red" style="margin-bottom:10px;">
+      <h4>Why This Theme Matters Most</h4>
+      <p style="font-size:11.5px;">L&amp;HR carries <strong>High importance weight (4 of 4 dots)</strong> for wholesale trade. At 42/100, it is 15 points below the industry average of ~57. The 5 activated issues are: Employee Health &amp; Safety, Working Conditions, Social Dialogue, Career Management &amp; Training, and Discrimination &amp; Harassment.</p>
+    </div>
+
+    <div class="citation">
+      <strong>Source: EcoVadis Industry Risk Profile, "Non-Specialized Wholesale Trade" (Mar 2026), pp. 4-8.</strong>
+      Labor &amp; Human Rights is designated <strong>High Importance</strong> for this industry. All five activated issues (Employee H&amp;S, Working Conditions, Social Dialogue, Career Mgmt &amp; Training, Discrimination &amp; Harassment) are individually rated Medium importance, meaning all must be addressed for full credit.
+    </div>
+
+    <div class="section-heading">Current Indicator Breakdown for L&amp;HR</div>
+    <table class="compact-table">
+      <thead><tr><th>Indicator</th><th>Current</th><th>Target</th><th>Actions Needed</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Policies</strong></td><td style="color:var(--orange-600);font-weight:700;">25 (Partial)</td><td>50 (Good)</td><td>Add detail on career management, social dialogue, working conditions policies</td></tr>
+        <tr><td><strong>Endorsements</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>25</td><td>Endorse an external initiative (low priority due to 5% effective weight)</td></tr>
+        <tr><td><strong>Measures</strong></td><td style="color:var(--green-700);font-weight:700;">75 (Advanced)</td><td>75</td><td>Already strong &mdash; maintain. Evidence: safety committee, training programs</td></tr>
+        <tr><td><strong>Certifications</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>25-50</td><td>Pursue ISO 45001 or OHSAS equivalent. ERSA audit helps but needs follow-up</td></tr>
+        <tr><td><strong>Reporting</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>50</td><td>Create branded L&amp;HR report with quantitative KPIs (training hours, accident rates)</td></tr>
+        <tr><td><strong>360&deg; Watch</strong></td><td style="color:var(--orange-600);font-weight:700;">25 (Partial)</td><td>50</td><td>Remediate ERSA audit H&amp;S findings to improve external scoring</td></tr>
+      </tbody>
+    </table>
+
+    <div class="citation green-cite" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), pp. 32-36 &mdash; "Reporting Management Indicator."</strong>
+      To score 50 (Good) on Reporting, a company must provide "quantitative metrics" covering "more than 67% of key sustainability criteria" with data that can be verified in supporting documentation. This means Innovation Line needs a branded report covering at least 4 of 5 activated L&amp;HR issues with numbers.
+    </div>
+
+    <div class="info-box orange" style="margin-top:8px;">
+      <h4>ERSA Audit Findings Are Hurting 360&deg; Watch</h4>
+      <p style="font-size:11.5px;">The LRQA ERSA audit (Nov 2024) found 7 H&amp;S findings including 1 Critical (security gates blocking exits) and 2 Major. Per EcoVadis: <em>"External sustainability audit: presence of major or/and critical non-compliances on employee health &amp; safety."</em> Remediating these findings and documenting corrective actions will improve the 360&deg; Watch from 25 toward 50-75.</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 8: ETHICS DEEP DIVE -->
+<!-- ============================================ -->
+<div class="slide" id="slide-8">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon red">&#x26a0;</div>
+      <div class="slide-title">Ethics: 34 &rarr; 52+</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div class="info-box slate" style="margin-bottom:10px;">
+      <h4>Ethics Has Low Industry Weight &mdash; But 34 Is Dangerously Low</h4>
+      <p style="font-size:11.5px;">Although Ethics carries only Medium importance for wholesale, Innovation Line's 34 is <strong>19 points below the industry average</strong> of ~53 and may be blocking medal advancement. EcoVadis requires minimum thresholds on all themes for medals. Two activated issues: <strong>Corruption</strong> and <strong>Responsible Information Management</strong>.</p>
+    </div>
+
+    <div class="citation">
+      <strong>Source: EcoVadis Industry Risk Profile, "Non-Specialized Wholesale Trade" (Mar 2026), pp. 9-10.</strong>
+      Ethics importance = Medium. Activated: Corruption and Responsible Information Management. Non-activated: Anticompetitive Practices. The profile warns: "bribes amount to approximately 19% of total transaction value in the wholesale and retail industry" (citing OECD data), making anti-corruption measures essential.
+    </div>
+
+    <div class="section-heading">Current Indicator Breakdown for Ethics</div>
+    <table class="compact-table">
+      <thead><tr><th>Indicator</th><th>Current</th><th>Target</th><th>Actions Needed</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Policies</strong></td><td style="color:var(--orange-600);font-weight:700;">25 (Partial)</td><td>50-75</td><td>Expand to cover bribery, conflict of interest, money laundering, fraud with detail</td></tr>
+        <tr><td><strong>Endorsements</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>0-25</td><td>Low priority &mdash; but UN Global Compact endorsement would help all themes</td></tr>
+        <tr><td><strong>Measures</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>50</td><td>Corruption risk assessment, info security risk assessment, whistleblower procedure, anti-corruption training</td></tr>
+        <tr><td><strong>Certifications</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>25</td><td>Consider ISO 27001 or SOC 2 for info security</td></tr>
+        <tr><td><strong>Reporting</strong></td><td style="color:var(--red-600);font-weight:700;">0</td><td>50</td><td>Ethics report with corruption risk results, security assessment, training rates</td></tr>
+        <tr><td><strong>360&deg; Watch</strong></td><td style="color:var(--green-700);font-weight:700;">75 (Advanced)</td><td>75</td><td>No external issues found &mdash; maintain</td></tr>
+      </tbody>
+    </table>
+
+    <div class="citation" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), pp. 12-13 &mdash; "Scoring Matrix for the Ethics Theme."</strong>
+      To reach Ethics Policies of 50 (Good), a company needs: qualitative objectives on at least 50% of key criteria, AND policies covering 2 of 4 sub-criteria (bribery, conflict of interest, money laundering, fraud), AND at least 2 of: detailed ethical guidelines, review mechanism, scope specification, quantitative targets, signed acknowledgment, or disciplinary measures.
+    </div>
+
+    <div class="two-col" style="margin-top:8px;">
+      <div class="info-box red">
+        <h4>Ethics Measures at Zero Is Devastating</h4>
+        <p style="font-size:11px;">Measures carry <strong>24% of the theme score</strong> (60% of 40%). Having zero here means nearly a quarter of Ethics scoring potential is completely lost. A basic corruption risk assessment and info security risk assessment would move this to 25-50.</p>
+      </div>
+      <div class="info-box green">
+        <h4>Good News: 360&deg; Watch Is Strong</h4>
+        <p style="font-size:11px;">Ethics 360&deg; Watch is at 75 (Advanced) &mdash; no external controversies, lawsuits, or regulatory issues. The ERSA audit confirmed "no non-compliance" on Business Ethics. This strong external record protects 21% of the Ethics theme score.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 9: ENVIRONMENT & PROCUREMENT -->
+<!-- ============================================ -->
+<div class="slide" id="slide-9">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon green">&#x1f331;</div>
+      <div class="slide-title">Environment (63) &amp; Procurement (62): Protect &amp; Grow</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div class="two-col">
+      <div>
+        <div class="section-heading">Environment: 63 &rarr; 70+</div>
+        <p style="font-size:11.5px;margin-bottom:8px;">Already above industry average (~57). Key gap is <strong>Reporting</strong> (25) and <strong>Endorsements</strong> (0).</p>
+
+        <table class="mini-table">
+          <thead><tr><th>Indicator</th><th>Score</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Policies</td><td>50</td><td>Add quantitative environmental targets</td></tr>
+            <tr><td>Endorsements</td><td style="color:var(--red-600);font-weight:700;">0</td><td>Low priority (5% weight)</td></tr>
+            <tr><td>Measures</td><td style="color:var(--green-700);font-weight:700;">75</td><td>Maintain &mdash; LED upgrades, HVAC documented</td></tr>
+            <tr><td>Certifications</td><td>25</td><td>Pursue ISO 14001 (Phase 2)</td></tr>
+            <tr><td>Reporting</td><td>25</td><td>Confirm Scope 1 &amp; 2 in branded report; add waste data</td></tr>
+            <tr><td>360&deg; Watch</td><td style="color:var(--green-700);font-weight:700;">75</td><td>No issues &mdash; maintain</td></tr>
+          </tbody>
+        </table>
+
+        <div class="citation" style="margin-top:6px;font-size:10.5px;">
+          <strong>Source: EcoVadis Scoring Principles, pp. 32-36.</strong>
+          Env Reporting is at 25 because Scope 1 &amp; 2 values are "not confirmed in supporting documentation." The electricity usage data was submitted but the total energy metric was <strong>rejected</strong> by EcoVadis. Resubmit in a branded environmental report.
+        </div>
+      </div>
+      <div>
+        <div class="section-heading">Sust. Procurement: 62 &rarr; 70+</div>
+        <p style="font-size:11.5px;margin-bottom:8px;">Strong Policies (75) and 360&deg; Watch (75). Key gap is <strong>Reporting</strong> (0) and <strong>Measures</strong> (50).</p>
+
+        <table class="mini-table">
+          <thead><tr><th>Indicator</th><th>Score</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Policies</td><td style="color:var(--green-700);font-weight:700;">75</td><td>Already Advanced &mdash; maintain</td></tr>
+            <tr><td>Endorsements</td><td style="color:var(--red-600);font-weight:700;">0</td><td>Low priority (5% weight)</td></tr>
+            <tr><td>Measures</td><td>50</td><td>Update existing Supplier Code of Conduct to add sustainability and environmental requirements; document supplier assessments</td></tr>
+            <tr><td>Certifications</td><td>25</td><td>ERSA audit credited; consider additional</td></tr>
+            <tr><td>Reporting</td><td style="color:var(--red-600);font-weight:700;">0</td><td>Create SP report with supplier assessment data, conflict minerals</td></tr>
+            <tr><td>360&deg; Watch</td><td style="color:var(--green-700);font-weight:700;">75</td><td>No issues &mdash; maintain</td></tr>
+          </tbody>
+        </table>
+
+        <div class="citation" style="margin-top:6px;font-size:10.5px;">
+          <strong>Source: EcoVadis Industry Risk Profile, pp. 10-11.</strong>
+          Sustainable Procurement = <strong>High importance</strong> for wholesale. Both activated issues (Supplier Environmental Practices and Supplier Social Practices) require documented supplier assessment programs and CSR clauses in contracts.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box teal" style="margin-top:10px;">
+      <h4>Carbon Assessment: Beginner Level</h4>
+      <p style="font-size:11px;">Innovation Line's Carbon Management is rated "Beginner." Reporting carries 50% of the carbon score weight. Scope 1 &amp; 2 are partially reported; Scope 3 is missing entirely. Creating a branded GHG emissions report with confirmed Scope 1, 2, and estimated Scope 3 would improve both the Carbon rating and Environment theme.</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 10: ERSA AUDIT AS SUPPORTING EVIDENCE -->
+<!-- ============================================ -->
+<div class="slide" id="slide-10">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon blue">&#x1f4cb;</div>
+      <div class="slide-title">ERSA Audit: Evidence to Leverage</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div class="two-col" style="margin-bottom:10px;">
+      <div>
+        <div class="info-box slate">
+          <h4>ERSA 3.0 Assessment &mdash; Nov 19-20, 2024</h4>
+          <p style="font-size:11px;">
+            <strong>Score:</strong> 53/100, Grade C<br>
+            <strong>Assessor:</strong> Jennifer Winter, LRQA<br>
+            <strong>Requested by:</strong> 4imprint<br>
+            <strong>Worker Sentiment:</strong> 5.03/10<br>
+            <strong>Total Findings:</strong> 7 (all in Health &amp; Safety)
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="info-box green">
+          <h4>Clean Pillars (10/10 Each)</h4>
+          <p style="font-size:11px;">
+            <strong>Labor:</strong> 10/10 &mdash; No issues<br>
+            <strong>Environment:</strong> 10/10 &mdash; Tracking Scope 1 &amp; 2<br>
+            <strong>Business Ethics:</strong> 10/10 &mdash; Full transparency<br>
+            <strong>Management Systems:</strong> 10/10 &mdash; Comprehensive policies
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading">H&amp;S Findings That Need Remediation</div>
+    <table class="compact-table">
+      <thead><tr><th>Severity</th><th>Finding</th><th>OSHA Ref</th><th>Remediation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="priority-tag high">Critical</span></td><td>Security gates blocking emergency exits, no panic bars (all 4 buildings)</td><td>1910.36(d)(1)</td><td>Install push doors/panic hardware</td></tr>
+        <tr><td><span class="priority-tag high">Major</span></td><td>Blocked emergency exit (Teale bldg)</td><td>1910.36(a)</td><td>Clear exit, enforce housekeeping</td></tr>
+        <tr><td><span class="priority-tag high">Major</span></td><td>Obstructed aisleways (Teale bldg)</td><td>1910.37(a)(3)</td><td>Designate clear aisles, remove obstructions</td></tr>
+        <tr><td><span class="priority-tag medium">Moderate</span></td><td>Vapor in production area (new blanket process)</td><td>&mdash;</td><td>Complete ventilation installation</td></tr>
+        <tr><td><span class="priority-tag medium">Moderate</span></td><td>Insufficient fire alarm pull stations</td><td>1910.165(e)</td><td>Add pull stations or air horns</td></tr>
+        <tr><td><span class="priority-tag medium">Moderate</span></td><td>Unlit emergency exit signs (Fig310, Fig300)</td><td>1910.37(b)(1)</td><td>Replace/repair lit exit signs</td></tr>
+        <tr><td><span class="priority-tag low">Minor</span></td><td>No posted capacity limits on mezzanines</td><td>CA Title 8 &sect;3241</td><td>Post load limits</td></tr>
+      </tbody>
+    </table>
+
+    <div class="citation orange-cite" style="margin-top:8px;">
+      <strong>Source: LRQA ERSA Report #LRQA-US-4IMP-286850 (Nov 2024); EcoVadis Corrective Action #22.</strong>
+      EcoVadis specifically flagged: "External sustainability audit: presence of major or/and critical non-compliances on employee health &amp; safety." This finding directly reduced the L&amp;HR 360&deg; Watch from what would have been 75 (Advanced) to 25 (Partial). Remediating these findings is essential.
+    </div>
+
+    <div class="info-box teal" style="margin-top:8px;">
+      <h4>10 Good Practices Noted by LRQA Assessor</h4>
+      <p style="font-size:11px;">The audit documented strong practices: code of ethical conduct, full transparency, harassment/abuse training, suggestion boxes, active H&amp;S committee, interactive safety training with fire service, chemical reduction initiatives. <strong>These should be cited in the next EcoVadis submission as evidence of Measures.</strong></p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 11: DOCUMENT STRATEGY -->
+<!-- ============================================ -->
+<div class="slide" id="slide-11">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon teal">&#x1f4c4;</div>
+      <div class="slide-title">Documents You Need to Create</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div class="info-box red" style="margin-bottom:10px;">
+      <h4>Critical Rule: Every Document Must Have Innovation Line's Name/Logo</h4>
+      <p style="font-size:11.5px;">Two documents were already <strong>rejected</strong> by EcoVadis because they "lacked your company name or logo." The Safety Meeting Minutes and Vehicle Training Example were both excluded from scoring. Add letterhead/logo to every page of every document before uploading.</p>
+    </div>
+
+    <div class="citation" style="margin-bottom:10px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 3 &mdash; "Evidence Based" principle.</strong>
+      "It is the role of the company being rated to provide proof of its sustainability practices. It must provide supporting documents... The company's declarations are only credited if the evidence is provided." Documents must clearly associate with the rated company.
+    </div>
+
+    <div class="section-heading">Priority Documents (Create Before Next Assessment)</div>
+    <table class="compact-table">
+      <thead><tr><th style="width:5%">#</th><th style="width:30%">Document</th><th style="width:20%">Theme Impact</th><th style="width:20%">Indicator Target</th><th style="width:25%">Key Contents</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>L&amp;HR Annual Report</strong> <span class="sample-badge" onclick="openTemplate('lhr-report')">&#x1f4cb; Sample</span></td><td>L&amp;HR Reporting: 0 &rarr; 50</td><td>14% of theme</td><td>Training hours, accidents, injuries, discrimination stats, pay equity</td></tr>
+        <tr><td>2</td><td><strong>Ethics Annual Report</strong> <span class="sample-badge" onclick="openTemplate('ethics-report')">&#x1f4cb; Sample</span></td><td>Ethics Reporting: 0 &rarr; 50</td><td>14% of theme</td><td>Corruption risk results, info security assessment, training rates, whistleblower data</td></tr>
+        <tr><td>3</td><td><strong>SP Annual Report</strong> <span class="sample-badge" onclick="openTemplate('sp-report')">&#x1f4cb; Sample</span></td><td>SP Reporting: 0 &rarr; 50</td><td>14% of theme</td><td>Supplier assessments, conflict minerals, Scope 3 upstream</td></tr>
+        <tr><td>4</td><td><strong>Corruption Risk Assessment</strong> <span class="sample-badge" onclick="openTemplate('corruption-ra')">&#x1f4cb; Sample</span></td><td>Ethics Measures: 0 &rarr; 25+</td><td>24% of theme</td><td>Risk matrix, assessment methodology, results</td></tr>
+        <tr><td>5</td><td><strong>Info Security Risk Assessment</strong> <span class="sample-badge" onclick="openTemplate('infosec-ra')">&#x1f4cb; Sample</span></td><td>Ethics Measures: 0 &rarr; 25+</td><td>(combined #4)</td><td>Vulnerability assessment, access controls, incident response</td></tr>
+        <tr><td>6</td><td><strong>Environmental Report</strong> <span class="sample-badge" onclick="openTemplate('env-report')">&#x1f4cb; Sample</span></td><td>Env Reporting: 25 &rarr; 50</td><td>14% of theme</td><td>Confirmed Scope 1 &amp; 2, waste data, energy by facility (with calcs)</td></tr>
+        <tr><td>7</td><td><strong>Supplier Code of Conduct (Update)</strong> <span class="sample-badge" onclick="openTemplate('supplier-coc')">&#x1f4cb; Sample</span></td><td>SP Measures: 50 &rarr; 75</td><td>24% of theme</td><td>Add sustainability, environmental, and modern slavery sections to existing code</td></tr>
+        <tr><td>8</td><td><strong>Expanded Ethics Policy</strong> <span class="sample-badge" onclick="openTemplate('ethics-policy')">&#x1f4cb; Sample</span></td><td>Ethics Policies: 25 &rarr; 50</td><td>20% of theme</td><td>Bribery, conflict of interest, fraud, money laundering, whistleblower</td></tr>
+        <tr><td>9</td><td><strong>Expanded L&amp;HR Policy</strong> <span class="sample-badge" onclick="openTemplate('lhr-policy')">&#x1f4cb; Sample</span></td><td>L&amp;HR Policies: 25 &rarr; 50</td><td>20% of theme</td><td>Career mgmt, social dialogue, working conditions detail</td></tr>
+      </tbody>
+    </table>
+
+    <div class="citation green-cite" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), pp. 19-23 &mdash; "Measures Management Indicator."</strong>
+      To score 25+ on Measures, a company must demonstrate "actions put in place to support objectives and targets" with supporting documentation. A documented risk assessment (even basic) with identified risks and mitigation plans qualifies as evidence of measures.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 12: CORRECTIVE ACTIONS SUMMARY -->
+<!-- ============================================ -->
+<div class="slide" id="slide-12">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon orange">&#x1f4dd;</div>
+      <div class="slide-title">55 Corrective Actions: Prioritized by Weight</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:8px;">EcoVadis identified 55 improvement areas. Rather than treating them equally, we prioritize by the P-A-R weight system: <strong>Actions (40%) > Results (35%) > Policies (25%).</strong></p>
+
+    <div class="two-col">
+      <div>
+        <div class="section-heading">Highest-Weight Items (Actions Layer = 40%)</div>
+        <div class="action-item">
+          <h4><span class="priority-tag high">High</span> Ethics: No corruption risk assessments</h4>
+          <p>Creates a Measures score of 0. Weight: 24% of Ethics theme. A basic risk matrix resolves this.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag high">High</span> Ethics: No info security risk assessments</h4>
+          <p>Same indicator. Combined with corruption assessment, moves Ethics Measures from 0 to 25-50.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag medium">Med</span> Ethics: No anti-corruption training</h4>
+          <p>Actions layer. Training evidence strengthens Measures score.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag medium">Med</span> SP: Supplier code lacks sustainability language</h4>
+          <p>Update existing Supplier Code of Conduct to add sustainability requirements. Moves SP Measures from 50 to 75. Weight: 24% of SP theme.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag medium">Med</span> SP: No supplier assessment evidence</h4>
+          <p>Strengthens SP Measures &amp; Certifications indicators.</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-heading">Second Priority (Results Layer = 35%)</div>
+        <div class="action-item">
+          <h4><span class="priority-tag high">High</span> L&amp;HR: No reporting on labor issues</h4>
+          <p>Reporting = 0 with 14% theme weight. Branded report with KPIs resolves this.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag high">High</span> Ethics: No reporting on ethics issues</h4>
+          <p>Same pattern. Create ethics report with metrics.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag high">High</span> SP: No reporting on procurement issues</h4>
+          <p>SP Reporting at 0. Need supplier evaluation data.</p>
+        </div>
+        <div class="action-item">
+          <h4><span class="priority-tag high">High</span> Env: Insufficient environmental reporting</h4>
+          <p>Currently 25; need to confirm Scope 1 &amp; 2 values in branded docs.</p>
+        </div>
+        <div class="section-heading">Third Priority (Policies Layer = 25%)</div>
+        <div class="action-item">
+          <h4><span class="priority-tag medium">Med</span> Policies across L&amp;HR and Ethics</h4>
+          <p>Expand basic policies with specific issue detail. Lower weight (20% of theme) but necessary for higher tiers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="citation" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 8.</strong>
+      By prioritizing Actions (40%) and Results (35%) over Policies (25%), the same effort produces nearly 3x more score improvement on an Actions item vs. a Policies item.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 13: THREE-PHASE ROADMAP -->
+<!-- ============================================ -->
+<div class="slide" id="slide-13">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon teal">&#x1f5fa;</div>
+      <div class="slide-title">Roadmap: 52 &rarr; Silver (65+)</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:10px;">Current scorecard valid until June 2026. Reassessment can be requested once improvements are documented. Three-phase approach targeting Silver medal by early 2027.</p>
+
+    <div class="roadmap-phase">
+      <h4>Phase 1: Fix the Zeros (1-3 months) &mdash; Target: 60-65</h4>
+      <p>Focus: <strong>Actions (40% weight)</strong> and <strong>Results (35% weight)</strong> in Ethics and L&amp;HR. Create the four annual reports (L&amp;HR, Ethics, SP, Env). Conduct corruption and info security risk assessments. Brand all documents with Innovation Line logo. Remediate critical ERSA H&amp;S findings (panic bars, exit signage).</p>
+      <table class="mini-table" style="margin-top:6px;">
+        <thead><tr><th>Action</th><th>Current &rarr; Target</th><th>Est. Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Create Ethics Report</td><td>Ethics Reporting: 0 &rarr; 50</td><td>Ethics 34 &rarr; ~42</td></tr>
+          <tr><td>Create L&amp;HR Report</td><td>L&amp;HR Reporting: 0 &rarr; 50</td><td>L&amp;HR 42 &rarr; ~50</td></tr>
+          <tr><td>Corruption + Info Sec Assessments</td><td>Ethics Measures: 0 &rarr; 25</td><td>Ethics ~42 &rarr; ~46</td></tr>
+          <tr><td>Create SP Report</td><td>SP Reporting: 0 &rarr; 50</td><td>SP 62 &rarr; ~67</td></tr>
+          <tr><td>Confirm Scope 1 &amp; 2 in docs</td><td>Env Reporting: 25 &rarr; 50</td><td>Env 63 &rarr; ~66</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="roadmap-phase">
+      <h4>Phase 2: Strengthen &amp; Certify (3-6 months) &mdash; Target: 65-72</h4>
+      <p>Focus: <strong>Detailed policies (20% weight)</strong> and <strong>certifications (16% weight)</strong>. Expand Ethics and L&amp;HR policies. Update existing Supplier Code of Conduct with sustainability requirements. Anti-corruption training program. Pursue ISO 45001 (occupational H&amp;S). Begin ISO 14001 process.</p>
+    </div>
+
+    <div class="roadmap-phase">
+      <h4>Phase 3: Reporting Excellence (6-12 months) &mdash; Target: 72-80</h4>
+      <p>Focus: <strong>Full reporting, endorsements, certifications.</strong> GRI-aligned sustainability report. Endorse UN Global Compact or similar. Quantitative targets on all themes. Full Scope 1-2-3 GHG report. Address all remaining corrective actions.</p>
+    </div>
+
+    <div class="citation" style="margin-top:8px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), pp. 8, 19, 32.</strong>
+      Phase 1 targets the highest-weight, lowest-effort items: Actions layer (40%) where Ethics Measures is at zero, and Results layer (35%) where three Reporting indicators are at zero. Moving any indicator from 0 to 25-50 produces the largest marginal improvement per the scoring formula.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 14: QUICK WINS -->
+<!-- ============================================ -->
+<div class="slide" id="slide-14">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon green">&#x26a1;</div>
+      <div class="slide-title">Quick Wins: Highest ROI Actions</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:10px;">These actions require minimal investment but produce measurable score improvement. Ranked by effort-to-impact ratio, with EcoVadis weight justification.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="action-item" style="border-left:3px solid var(--red-600);">
+          <h4>1. Brand All Documents (1 day)</h4>
+          <p>Add Innovation Line name/logo to every document. Prevents rejections that cost you scoring opportunities. Two documents already lost to this.</p>
+          <div class="action-meta"><span class="priority-tag high">Critical</span><span style="font-size:10px;color:var(--slate-500)">Foundation for all other actions</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--red-600);">
+          <h4>2. Create L&amp;HR Report (1-2 weeks)</h4>
+          <p>Reporting at 0 on a <strong>High-weight theme</strong>. Data likely exists: training hours, OSHA 300 log, injury stats. Format into branded report.</p>
+          <div class="action-meta"><span class="priority-tag high">Critical</span><span style="font-size:10px;color:var(--slate-500)">L&amp;HR Reporting 0 &rarr; 50</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--red-600);">
+          <h4>3. Corruption Risk Assessment (1 week)</h4>
+          <p>Ethics Measures at 0 &mdash; <strong>24% of theme score wasted</strong>. A documented risk matrix, even basic, changes this.</p>
+          <div class="action-meta"><span class="priority-tag high">Critical</span><span style="font-size:10px;color:var(--slate-500)">Ethics Measures 0 &rarr; 25+</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--orange-600);">
+          <h4>4. Ethics Report (1-2 weeks)</h4>
+          <p>Report results from risk assessments, training completion, whistleblower data (even if zero reports).</p>
+          <div class="action-meta"><span class="priority-tag high">High</span><span style="font-size:10px;color:var(--slate-500)">Ethics Reporting 0 &rarr; 50</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--orange-600);">
+          <h4>5. SP Report (1-2 weeks)</h4>
+          <p>Document supplier assessments, conflict minerals statement, Scope 3 upstream estimates.</p>
+          <div class="action-meta"><span class="priority-tag high">High</span><span style="font-size:10px;color:var(--slate-500)">SP Reporting 0 &rarr; 50</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="action-item" style="border-left:3px solid var(--teal-500);">
+          <h4>6. Complete EcoVadis Academy (4.5 hours)</h4>
+          <p>6 courses enrolled, all "Not Started." Free guidance on exactly what analysts look for. Total: one half-day.</p>
+          <div class="action-meta"><span class="priority-tag medium">Medium</span><span style="font-size:10px;color:var(--slate-500)">Better next submission</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--teal-500);">
+          <h4>7. Confirm Scope 1 &amp; 2 in Branded Report (1 day)</h4>
+          <p>Values already reported but "not confirmed in supporting documentation." Include exact numbers in environmental report.</p>
+          <div class="action-meta"><span class="priority-tag medium">Medium</span><span style="font-size:10px;color:var(--slate-500)">Env Reporting 25 &rarr; 50</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--teal-500);">
+          <h4>8. Update Supplier Code of Conduct (1 week)</h4>
+          <p>Add sustainability, environmental, and modern slavery sections to existing code. Moves SP Measures from 50 to 75.</p>
+          <div class="action-meta"><span class="priority-tag medium">Medium</span><span style="font-size:10px;color:var(--slate-500)">SP Measures 50 &rarr; 75</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--teal-500);">
+          <h4>9. Whistleblower Procedure (1 week)</h4>
+          <p>Document a formal reporting mechanism. Can be as simple as a hotline or email with investigation procedures.</p>
+          <div class="action-meta"><span class="priority-tag medium">Medium</span><span style="font-size:10px;color:var(--slate-500)">Ethics Measures improvement</span></div>
+        </div>
+        <div class="action-item" style="border-left:3px solid var(--blue-500);">
+          <h4>10. Remediate ERSA Critical Finding</h4>
+          <p>Install panic bars on security gates across all 4 buildings. Document with photos. Improves L&amp;HR 360&deg; Watch.</p>
+          <div class="action-meta"><span class="priority-tag high">Safety</span><span style="font-size:10px;color:var(--slate-500)">L&amp;HR 360&deg; Watch 25 &rarr; 50+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 15: PROJECTED SCORE PATH -->
+<!-- ============================================ -->
+<div class="slide" id="slide-15">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon teal">&#x1f4c8;</div>
+      <div class="slide-title">Projected Score Path: 52 &rarr; 65+</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <p style="margin-bottom:10px;">Conservative projections based on EcoVadis scoring weights. Each row shows what changes and why.</p>
+
+    <table class="compact-table">
+      <thead>
+        <tr><th>Theme</th><th>Current</th><th>After Phase 1</th><th>After Phase 2</th><th>Industry Avg</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Environment</strong></td>
+          <td style="font-weight:700;">63</td>
+          <td style="color:var(--green-700);font-weight:700;">66</td>
+          <td style="color:var(--green-700);font-weight:700;">70</td>
+          <td>~57</td>
+        </tr>
+        <tr>
+          <td><strong>Labor &amp; Human Rights</strong></td>
+          <td style="font-weight:700;color:var(--orange-600);">42</td>
+          <td style="color:var(--green-700);font-weight:700;">50</td>
+          <td style="color:var(--green-700);font-weight:700;">58</td>
+          <td>~57</td>
+        </tr>
+        <tr>
+          <td><strong>Ethics</strong></td>
+          <td style="font-weight:700;color:var(--red-600);">34</td>
+          <td style="color:var(--orange-600);font-weight:700;">46</td>
+          <td style="color:var(--green-700);font-weight:700;">55</td>
+          <td>~53</td>
+        </tr>
+        <tr>
+          <td><strong>Sust. Procurement</strong></td>
+          <td style="font-weight:700;">62</td>
+          <td style="color:var(--green-700);font-weight:700;">67</td>
+          <td style="color:var(--green-700);font-weight:700;">72</td>
+          <td>~53</td>
+        </tr>
+        <tr style="background:var(--teal-50);font-weight:700;">
+          <td><strong>Overall (weighted)</strong></td>
+          <td style="font-size:16px;">52</td>
+          <td style="font-size:16px;color:var(--teal-700);">~60</td>
+          <td style="font-size:16px;color:var(--teal-700);">~65</td>
+          <td>~53</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="citation" style="margin-top:10px;">
+      <strong>Source: EcoVadis Scoring Principles (2025 V1.7), p. 7.</strong>
+      "The overall score is a weighted average of the four theme scores. Size and country risk factors are also integrated at this stage." For wholesale trade, L&amp;HR (High) and SP (High) receive greater weight than Environment (Medium) and Ethics (Medium). Projections account for these industry-specific weights.
+    </div>
+
+    <div class="two-col" style="margin-top:10px;">
+      <div class="info-box teal">
+        <h4>Medal Thresholds</h4>
+        <p style="font-size:11px;">
+          <strong>Committed Badge:</strong> 25-44<br>
+          <strong>Bronze Medal:</strong> ~45-64<br>
+          <strong>Silver Medal:</strong> ~65-74<br>
+          <strong>Gold Medal:</strong> ~75-84<br>
+          <strong>Platinum:</strong> 85+<br><br>
+          All themes must meet minimum thresholds. Innovation Line's Ethics (34) may currently block a higher medal even at 52 overall.
+        </p>
+      </div>
+      <div class="info-box green">
+        <h4>Investment Summary</h4>
+        <p style="font-size:11px;">
+          <strong>Phase 1 (Quick Wins):</strong> Primarily staff time + $5K-15K consulting for report creation. Most data already exists internally.<br><br>
+          <strong>Phase 2 (Certifications):</strong> ISO certifications $10K-30K each. Anti-corruption training platform $2K-5K.<br><br>
+          <strong>EcoVadis Academy:</strong> Free (included in subscription). 4.5 hours total.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 16: NEXT STEPS -->
+<!-- ============================================ -->
+<div class="slide" id="slide-16">
+<div class="content-slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="slide-icon teal">&#x2705;</div>
+      <div class="slide-title">Next Steps</div>
+    </div>
+    <div class="slide-badge badge-psa">Product Safety Advisors</div>
+  </div>
+  <div class="slide-body">
+    <div class="section-heading">Immediate Next Steps (This Month)</div>
+    <ul class="checklist">
+      <li>Add Innovation Line name/logo template to all document headers</li>
+      <li>Assign internal owners for each of the 9 priority documents</li>
+      <li>Begin L&amp;HR report: pull OSHA 300 log, training records, HR data</li>
+      <li>Conduct corruption risk assessment (PSA can provide template)</li>
+      <li>Schedule ERSA remediation: panic bars on security gates (Critical finding)</li>
+      <li>Complete at least 2 EcoVadis Academy courses (Environmental Reporting, Ethics Reporting)</li>
+    </ul>
+
+    <div class="section-heading">Within 60 Days</div>
+    <ul class="checklist">
+      <li>Finalize and upload all four annual reports (L&amp;HR, Ethics, SP, Environmental)</li>
+      <li>Complete info security risk assessment</li>
+      <li>Document whistleblower procedure</li>
+      <li>Update existing Supplier Code of Conduct to include sustainability and environmental requirements</li>
+      <li>Photograph and document all ERSA remediation actions</li>
+    </ul>
+
+    <div class="section-heading">Within 90 Days</div>
+    <ul class="checklist">
+      <li>Expand Ethics and L&amp;HR policies with issue-specific detail</li>
+      <li>Request EcoVadis reassessment (or plan for optimal timing)</li>
+      <li>Begin ISO 45001 gap analysis</li>
+    </ul>
+
+    <div class="two-col" style="margin-top:14px;">
+      <div class="info-box teal">
+        <h4>Recommended Action Plan</h4>
+        <p style="font-size:11.5px;">
+          Innovation Line should assign internal ownership and begin producing the following deliverables:<br><br>
+          &bull; <strong>Weeks 1-2:</strong> Brand all existing documents with IL logo/name; pull OSHA 300 log, training records, and HR data for L&amp;HR report<br>
+          &bull; <strong>Weeks 2-4:</strong> Draft the four annual reports (L&amp;HR, Ethics, SP, Environmental) using internal data<br>
+          &bull; <strong>Weeks 3-5:</strong> Conduct corruption risk assessment and info security risk assessment<br>
+          &bull; <strong>Weeks 4-6:</strong> Update existing Supplier Code of Conduct to add sustainability and environmental requirements<br>
+          &bull; <strong>Weeks 5-8:</strong> Expand Ethics and L&amp;HR policies with issue-specific detail<br>
+          &bull; <strong>Ongoing:</strong> Document all ERSA remediation with photos; prepare EcoVadis reassessment submission package
+        </p>
+      </div>
+      <div class="info-box slate">
+        <h4>Key Dates</h4>
+        <p style="font-size:11.5px;">
+          <strong>Current scorecard expires:</strong> June 27, 2026<br>
+          <strong>Phase 1 target completion:</strong> June 2026<br>
+          <strong>Optimal reassessment window:</strong> Q3-Q4 2026<br>
+          <strong>Phase 2 target completion:</strong> Q1 2027<br><br>
+          The goal is to have all Phase 1 documents uploaded and a reassessment triggered before the current scorecard expires.
+        </p>
+      </div>
+    </div>
+
+    <div class="citation" style="margin-top:10px;">
+      <strong>All recommendations in this presentation cite three EcoVadis source documents:</strong> (1) EcoVadis Scoring Principles 2025 V1.7, (2) EcoVadis Industry Risk Profile for Non-Specialized Wholesale Trade (Mar 2026), and (3) LRQA ERSA Audit Report #LRQA-US-4IMP-286850 (Nov 2024). Every prioritization decision reflects the P-A-R weight structure: Actions 40% &gt; Results 35% &gt; Policies 25%.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Confidential &mdash; Innovation Line Management Only</span>
+    <span>Product Safety Advisors &middot; March 2026</span>
+  </div>
+</div>
+</div>
+
+</div><!-- end slide-container -->
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <button class="nav-btn prev" id="prevBtn" onclick="changeSlide(-1)">&#x2190; Previous</button>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="slide-dots" id="slideDots"></div>
+    <div class="slide-counter" id="slideCounter"></div>
+  </div>
+  <button class="nav-btn next" id="nextBtn" onclick="changeSlide(1)">Next &#x2192;</button>
+</div>
+
+<div class="kb-hint">Use arrow keys or click to navigate</div>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentSlide = 0;
+  const dotsContainer = document.getElementById('slideDots');
+  const counter = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  // Create dots
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = function() { goToSlide(i); };
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach(function(s, i) {
+      s.classList.toggle('active', i === currentSlide);
+      s.scrollTop = 0;
+    });
+    var dots = dotsContainer.querySelectorAll('.slide-dot');
+    dots.forEach(function(d, i) {
+      d.classList.toggle('active', i === currentSlide);
+    });
+    counter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === totalSlides - 1;
+  }
+
+  function goToSlide(n) {
+    currentSlide = Math.max(0, Math.min(n, totalSlides - 1));
+    updateUI();
+  }
+
+  window.changeSlide = function(dir) {
+    goToSlide(currentSlide + dir);
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+    if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+    if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1); }
+  });
+
+  // Touch support
+  var touchStartX = 0;
+  var container = document.getElementById('slideContainer');
+  container.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+  container.addEventListener('touchend', function(e) {
+    var diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) { changeSlide(diff > 0 ? 1 : -1); }
+  }, {passive: true});
+
+  updateUI();
+})();
+</script>
+
+<!-- Template Modal -->
+<div class="template-modal-overlay" id="templateOverlay" onclick="closeTemplate(event)">
+  <div class="template-modal" id="templateModal">
+    <div class="template-modal-header">
+      <div class="template-modal-header-badge">&#x1f4cb; SAMPLE TEMPLATE</div>
+      <button class="template-modal-close" onclick="closeTemplate(event, true)">&times;</button>
+    </div>
+    <div id="templateTitle" class="template-modal-title"></div>
+    <div class="template-modal-body" id="templateBody"></div>
+  </div>
+</div>
+
+<script>
+var templateData = {
+  'lhr-report': {
+    title: 'Labor & Human Rights Annual Report',
+    length: '8-12 pages',
+    frequency: 'Annual',
+    theme: 'L&HR Reporting',
+    sections: [
+      '<strong>1. Executive Summary</strong> &mdash; Overview of L&HR performance, key metrics year-over-year',
+      '<strong>2. Employee Demographics</strong> &mdash; Headcount by location, department, gender, age bracket, employment type (full-time/part-time/temp)',
+      '<strong>3. Training &amp; Development</strong> &mdash; Total training hours by category (safety, harassment, skills), hours per employee, completion rates, training investment ($)',
+      '<strong>4. Workplace Health &amp; Safety</strong> &mdash; OSHA 300 log summary, Total Recordable Incident Rate (TRIR), Lost Time Injury Rate (LTIR), near-miss reports, workers\' comp claims',
+      '<strong>5. Discrimination &amp; Harassment</strong> &mdash; Number of incidents reported, resolution outcomes, time to resolution, policy violation actions taken',
+      '<strong>6. Pay Equity &amp; Compensation</strong> &mdash; Pay equity analysis by gender/ethnicity, benefits coverage, living wage compliance',
+      '<strong>7. Employee Turnover &amp; Retention</strong> &mdash; Voluntary/involuntary turnover rates, retention rates by department, exit interview themes',
+      '<strong>8. Targets &amp; Progress</strong> &mdash; Prior year targets vs. actuals, next year targets with timelines'
+    ],
+    kpis: 'TRIR, LTIR, training hours/employee, turnover rate, discrimination incidents, pay equity ratio',
+    cite: '<strong>Reference:</strong> EcoVadis How-to Guide &mdash; Developing a Labor and Human Rights Report. See also EcoVadis Scoring Principles (2025 V1.7), pp. 32-36 on Reporting indicator requirements.'
+  },
+  'ethics-report': {
+    title: 'Ethics Annual Report',
+    length: '6-10 pages',
+    frequency: 'Annual',
+    theme: 'Ethics Reporting',
+    sections: [
+      '<strong>1. Executive Summary</strong> &mdash; Ethics program overview and key metrics',
+      '<strong>2. Corruption Risk Assessment Results</strong> &mdash; Summary of identified risks by business area, risk ratings, mitigation actions completed',
+      '<strong>3. Information Security Incidents</strong> &mdash; Number of security incidents, breaches, response times, remediation actions, data loss events',
+      '<strong>4. Anti-Corruption Training</strong> &mdash; Completion rates by department, training content summary, assessment scores, frequency',
+      '<strong>5. Whistleblower &amp; Reporting Hotline</strong> &mdash; Number of reports received, categories of reports, investigation outcomes, time to resolution, retaliation cases (should be zero)',
+      '<strong>6. Conflict of Interest Disclosures</strong> &mdash; Number of disclosures filed, review outcomes, management actions',
+      '<strong>7. Policy Compliance</strong> &mdash; Code of conduct acknowledgment rates, policy violation summary, disciplinary actions taken',
+      '<strong>8. Targets &amp; Progress</strong> &mdash; Prior year targets vs. actuals, next year objectives'
+    ],
+    kpis: 'Training completion %, whistleblower reports, security incidents, conflict of interest disclosures, risk assessment coverage %',
+    cite: '<strong>Reference:</strong> EcoVadis How-to Guide &mdash; Developing a Business Ethics Report. See also EcoVadis Scoring Principles (2025 V1.7), pp. 12-13 on Ethics scoring matrix.'
+  },
+  'sp-report': {
+    title: 'Sustainable Procurement Annual Report',
+    length: '6-10 pages',
+    frequency: 'Annual',
+    theme: 'SP Reporting',
+    sections: [
+      '<strong>1. Executive Summary</strong> &mdash; Procurement sustainability overview and key achievements',
+      '<strong>2. Supplier Assessment Program</strong> &mdash; Number of suppliers assessed, assessment methodology (questionnaires, audits, ratings), coverage by spend %',
+      '<strong>3. Supplier Scorecard Summary</strong> &mdash; Distribution of supplier ratings, top/bottom performers, improvement trends',
+      '<strong>4. Conflict Minerals Due Diligence</strong> &mdash; CMRT (Conflict Minerals Reporting Template) results, smelter identification, country of origin data',
+      '<strong>5. Scope 3 Upstream Emissions</strong> &mdash; Estimated emissions from purchased goods, methodology used (spend-based or activity-based), top contributing categories',
+      '<strong>6. Supplier Improvement Actions</strong> &mdash; Corrective action plans issued, remediation rates, terminated suppliers and reasons, training provided to suppliers',
+      '<strong>7. CSR Clauses in Contracts</strong> &mdash; % of contracts with sustainability clauses, clause content summary',
+      '<strong>8. Targets &amp; Progress</strong> &mdash; Prior year targets vs. actuals, next year supplier sustainability goals'
+    ],
+    kpis: 'Suppliers assessed %, supplier scorecard distribution, Scope 3 estimate (tCO2e), contracts with CSR clauses %, CMRT response rate',
+    cite: '<strong>Reference:</strong> EcoVadis Scoring Principles (2025 V1.7), pp. 32-36 on Reporting indicator. EcoVadis Industry Risk Profile for Non-Specialized Wholesale Trade (Mar 2026), pp. 10-11 on SP requirements.'
+  },
+  'corruption-ra': {
+    title: 'Corruption Risk Assessment',
+    length: '5-8 pages',
+    frequency: 'Annual / biennial',
+    theme: 'Ethics Measures',
+    sections: [
+      '<strong>1. Methodology</strong> &mdash; Risk assessment framework used (risk matrix approach), scope of assessment, participants involved',
+      '<strong>2. Identified Risks by Business Area</strong> &mdash; Procurement/purchasing, sales and marketing, customs/import, gifts and entertainment, political engagement, charitable donations',
+      '<strong>3. Likelihood and Impact Ratings</strong> &mdash; Risk matrix (likelihood vs. impact) for each identified risk, scoring criteria definitions',
+      '<strong>4. Current Mitigation Controls</strong> &mdash; Existing policies, approval thresholds, segregation of duties, training programs, third-party due diligence',
+      '<strong>5. Residual Risk Levels</strong> &mdash; Risk ratings after controls applied, heat map visualization',
+      '<strong>6. Gap Analysis &amp; Action Plan</strong> &mdash; Identified gaps in controls, prioritized remediation actions, responsible owners, target completion dates'
+    ],
+    kpis: 'Number of risks identified, % with mitigation controls, residual risk distribution (high/medium/low), action items open vs. closed',
+    cite: '<strong>Reference:</strong> EcoVadis Scoring Principles (2025 V1.7), pp. 19-23 on Measures indicator. OECD Anti-Bribery Convention guidance on corruption risk assessment methodology.'
+  },
+  'infosec-ra': {
+    title: 'Information Security Risk Assessment',
+    length: '6-10 pages',
+    frequency: 'Annual',
+    theme: 'Ethics Measures',
+    sections: [
+      '<strong>1. Asset Inventory</strong> &mdash; Critical information assets (customer data, financial systems, IP, employee PII), classification by sensitivity',
+      '<strong>2. Threat Identification</strong> &mdash; External threats (phishing, ransomware, social engineering), internal threats (unauthorized access, data loss), physical threats',
+      '<strong>3. Vulnerability Assessment</strong> &mdash; System vulnerabilities identified, patch management status, penetration test results (if applicable)',
+      '<strong>4. Risk Ratings</strong> &mdash; Risk matrix for each threat/vulnerability combination, scoring methodology, prioritization',
+      '<strong>5. Current Controls</strong> &mdash; Access management (MFA, role-based access), encryption (at rest, in transit), backup and recovery procedures, network security, endpoint protection',
+      '<strong>6. Incident Response Plan</strong> &mdash; Response team roles, escalation procedures, communication plan, recovery time objectives, post-incident review process',
+      '<strong>7. Action Items &amp; Remediation</strong> &mdash; Prioritized list of improvements, responsible owners, target dates, budget requirements'
+    ],
+    kpis: 'Critical assets identified, threats mapped, vulnerabilities by severity, controls coverage %, incident response test date, open action items',
+    cite: '<strong>Reference:</strong> EcoVadis Scoring Principles (2025 V1.7), pp. 19-23 on Measures indicator. ISO 27001 / NIST CSF frameworks for information security risk assessment methodology.'
+  },
+  'env-report': {
+    title: 'Environmental Report',
+    length: '8-12 pages',
+    frequency: 'Annual',
+    theme: 'Env Reporting',
+    sections: [
+      '<strong>1. Executive Summary</strong> &mdash; Environmental performance highlights, year-over-year comparison',
+      '<strong>2. Scope 1 Emissions</strong> &mdash; Natural gas consumption by facility (therms and tCO2e), fleet fuel consumption (gallons and tCO2e), refrigerant losses, total Scope 1 with calculation methodology',
+      '<strong>3. Scope 2 Emissions</strong> &mdash; Electricity consumption by facility (kWh and tCO2e), emission factors used (EPA eGRID or utility-specific), market-based vs. location-based totals',
+      '<strong>4. Energy Consumption Trends</strong> &mdash; Total energy (MWh), energy intensity (per sq ft or per employee), year-over-year trends, energy efficiency initiatives (LED upgrades, HVAC improvements)',
+      '<strong>5. Waste Generation &amp; Recycling</strong> &mdash; Total waste by type (landfill, recycled, hazardous), recycling rate %, waste diversion targets, waste reduction initiatives',
+      '<strong>6. Water Usage</strong> &mdash; Total water consumption by facility, water intensity metrics, conservation measures (even if water is non-activated, useful for completeness)',
+      '<strong>7. Environmental Targets &amp; Progress</strong> &mdash; Quantitative reduction targets (e.g., 10% energy reduction by 2027), progress against targets, new targets set'
+    ],
+    kpis: 'Scope 1 (tCO2e), Scope 2 (tCO2e), total energy (MWh), energy intensity, recycling rate %, waste to landfill (tons)',
+    cite: '<strong>Reference:</strong> EcoVadis How-to Guide &mdash; Developing an Environmental Report. GHG Protocol for Scope 1 &amp; 2 calculation methodology. EPA eGRID for electricity emission factors.'
+  },
+  'supplier-coc': {
+    title: 'Supplier Code of Conduct (Update)',
+    length: '4-6 pages (new sections to add)',
+    frequency: 'Update existing document',
+    theme: 'SP Measures',
+    sections: [
+      '<strong>1. Environmental Compliance</strong> &mdash; Require suppliers to comply with all applicable environmental laws, report environmental incidents, maintain environmental permits',
+      '<strong>2. GHG Reporting Expectations</strong> &mdash; Request suppliers to measure and report Scope 1 &amp; 2 emissions, set reduction targets, share data annually for Scope 3 calculations',
+      '<strong>3. Conflict Minerals</strong> &mdash; Require suppliers to conduct due diligence on tin, tantalum, tungsten, and gold (3TG) sourcing, complete CMRT upon request',
+      '<strong>4. Modern Slavery &amp; Forced Labor Prohibition</strong> &mdash; Explicit prohibition of forced labor, child labor, human trafficking; require suppliers to have their own policies and cascade to sub-tier suppliers',
+      '<strong>5. Right to Audit</strong> &mdash; Reserve Innovation Line\'s right to audit supplier facilities (announced or unannounced), require cooperation with third-party auditors',
+      '<strong>6. Sustainability KPI Requirements</strong> &mdash; Define minimum sustainability metrics suppliers must track and report (energy, waste, safety incidents, training hours)'
+    ],
+    kpis: 'Supplier acknowledgment rate %, audit completion %, CMRT response rate, supplier sustainability reporting compliance %',
+    cite: '<strong>Reference:</strong> EcoVadis Scoring Principles (2025 V1.7), pp. 19-23 on Measures indicator. Note: Innovation Line already has a Supplier Code of Conduct signed by all factories &mdash; these are ADDITIONAL sections to incorporate for EcoVadis sustainability credit.'
+  },
+  'ethics-policy': {
+    title: 'Expanded Ethics Policy',
+    length: '6-10 pages (expanding existing policy)',
+    frequency: 'Review annually',
+    theme: 'Ethics Policies',
+    sections: [
+      '<strong>1. Anti-Bribery &amp; Corruption</strong> &mdash; Zero-tolerance statement, definition of bribery (direct and indirect), facilitation payments prohibition, government interaction guidelines',
+      '<strong>2. Conflict of Interest</strong> &mdash; Definition and examples, disclosure requirements, review and approval process, outside employment/business interests',
+      '<strong>3. Fraud Prevention</strong> &mdash; Definition of fraud, reporting obligations, investigation procedures, consequences',
+      '<strong>4. Money Laundering Prevention</strong> &mdash; Know-your-customer due diligence, suspicious transaction identification, reporting requirements',
+      '<strong>5. Whistleblower Protection</strong> &mdash; Reporting channels (hotline, email, in-person), anonymity protections, non-retaliation commitment, investigation process, timeline commitments',
+      '<strong>6. Information Security</strong> &mdash; Data protection principles, acceptable use, password policies, incident reporting requirements',
+      '<strong>7. Gifts &amp; Entertainment</strong> &mdash; Thresholds and approval requirements, prohibited gifts, recording and disclosure requirements',
+      '<strong>8. Political Contributions</strong> &mdash; Company policy on political donations, lobbying activities, employee political activity guidelines'
+    ],
+    kpis: 'Policy acknowledgment rate, training completion %, whistleblower reports received, conflict of interest disclosures filed',
+    cite: '<strong>Reference:</strong> EcoVadis Scoring Principles (2025 V1.7), pp. 12-13 &mdash; Scoring Matrix for the Ethics Theme. To reach 50 (Good) on Policies, must cover at least 2 of 4 sub-criteria (bribery, conflict of interest, money laundering, fraud) with detailed guidelines.'
+  },
+  'lhr-policy': {
+    title: 'Expanded Labor & Human Rights Policy',
+    length: '6-10 pages (expanding existing policy)',
+    frequency: 'Review annually',
+    theme: 'L&HR Policies',
+    sections: [
+      '<strong>1. Career Management &amp; Training</strong> &mdash; Professional development commitment, training budget/hours targets, performance review process, promotion criteria, skills development programs',
+      '<strong>2. Social Dialogue &amp; Collective Bargaining</strong> &mdash; Employee representation mechanisms, regular management-employee communication forums, grievance procedures, freedom of association commitment',
+      '<strong>3. Working Conditions (Detail)</strong> &mdash; Working hours and overtime limits, rest periods and breaks, remote work policies, wage and benefits beyond legal minimums, leave policies',
+      '<strong>4. Diversity &amp; Inclusion Targets</strong> &mdash; D&I commitment statement, quantitative targets (gender, ethnicity representation), pay equity commitment, D&I training requirements, supplier diversity goals',
+      '<strong>5. Mental Health &amp; Wellbeing</strong> &mdash; Employee assistance program (EAP) details, stress management resources, work-life balance initiatives, mental health awareness training'
+    ],
+    kpis: 'Training hours/employee, employee satisfaction score, D&I representation metrics, grievances filed and resolved, EAP utilization rate',
+    cite: '<strong>Reference:</strong> EcoVadis How-to Guide &mdash; Developing a Labor and Human Rights Policy. EcoVadis Scoring Principles (2025 V1.7), pp. 10-11 on L&amp;HR Policies scoring matrix.'
+  }
+};
+
+function openTemplate(id) {
+  var t = templateData[id];
+  if (!t) return;
+  document.getElementById('templateTitle').innerHTML = t.title;
+  var html = '<div class="template-meta-row">';
+  html += '<div class="template-meta-item"><div class="meta-label">Approx. Length</div><div class="meta-value">' + t.length + '</div></div>';
+  html += '<div class="template-meta-item"><div class="meta-label">Frequency</div><div class="meta-value">' + t.frequency + '</div></div>';
+  html += '<div class="template-meta-item"><div class="meta-label">EcoVadis Theme</div><div class="meta-value">' + t.theme + '</div></div>';
+  html += '</div>';
+  html += '<div class="template-section"><div class="template-section-label">Recommended Sections</div>';
+  html += '<div class="template-section-content"><ul>';
+  for (var i = 0; i < t.sections.length; i++) {
+    html += '<li>' + t.sections[i] + '</li>';
+  }
+  html += '</ul></div></div>';
+  html += '<div class="template-section"><div class="template-section-label">Key KPIs to Include</div>';
+  html += '<div class="template-section-content">' + t.kpis + '</div></div>';
+  html += '<div class="template-cite">' + t.cite + '</div>';
+  document.getElementById('templateBody').innerHTML = html;
+  document.getElementById('templateOverlay').classList.add('active');
+}
+
+function closeTemplate(e, force) {
+  if (force || e.target === document.getElementById('templateOverlay')) {
+    document.getElementById('templateOverlay').classList.remove('active');
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('templateOverlay').classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Product Safety Expert</title>
+  <meta name="description" content="Contact Rick Brenner for expert witness services, litigation consulting, and product safety expert opinions.">
+  <meta property="og:title" content="Contact | Product Safety Expert">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">Product Safety Expert</a>
+      <nav class="main-nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/cases">Cases</a></li>
+          <li><a href="https://brenneronsafety.blog" target="_blank">Blog</a></li>
+          <li><a href="/podcast">Podcast</a></li>
+          <li><a href="/contact" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 4rem 2rem;">
+      <div class="container">
+        <h1>Contact</h1>
+        <p>Request a consultation or retainer inquiry.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container" style="max-width: 900px;">
+        <div class="contact-card" style="margin-bottom: 3rem;">
+          <h3>Rick Brenner</h3>
+          <p style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--color-text-light); margin-bottom: 1rem;">Product Safety Expert</p>
+          <p>141 E Boston Post Road<br>Mamaroneck, NY 10543</p>
+          <p><strong>(914) 200-1200</strong></p>
+          <p><a href="mailto:rick.brenner@productsafetyexpert.com">rick.brenner@productsafetyexpert.com</a></p>
+          <p style="margin-top: 1rem;"><a href="https://linkedin.com/in/rfbrenner" target="_blank">LinkedIn Profile</a></p>
+        </div>
+
+        <div class="contact-form" id="contact-form">
+          <h2 style="color: var(--color-accent); margin-bottom: 1.5rem;">Retainer Inquiry</h2>
+          <div id="success-msg" class="success-message" style="display: none;">
+            Thank you for your inquiry. We will respond promptly.
+          </div>
+          <form action="/contact-expert" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+              </div>
+              <div class="form-group">
+                <label for="caseType">Case Type</label>
+                <select id="caseType" name="caseType">
+                  <option value="">Select a case type...</option>
+                  <option value="product-liability">Product Liability</option>
+                  <option value="recall-adequacy">Recall Adequacy</option>
+                  <option value="regulatory-compliance">Regulatory Compliance</option>
+                  <option value="risk-assessment">Risk Assessment</option>
+                  <option value="supply-chain">Supply Chain Safety</option>
+                  <option value="lithium-battery">Lithium-Ion Battery Safety</option>
+                  <option value="standard-of-care">Standard of Care</option>
+                  <option value="warning-labels">Warning Labels &amp; Instructions</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Brief Description of the Matter *</label>
+              <textarea id="message" name="message" required placeholder="Please provide a brief, non-privileged description of the case or matter."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-col">
+        <h4>Rick Brenner</h4>
+        <p>Product Safety Expert</p>
+        <p>(914) 200-1200</p>
+        <p><a href="mailto:rick.brenner@productsafetyexpert.com">rick.brenner@productsafetyexpert.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul class="footer-social">
+          <li><a href="https://linkedin.com/in/rfbrenner" target="_blank">LinkedIn</a></li>
+        </ul>
+        <p style="margin-top: 1rem;"><a href="https://brenneronsafety.blog" target="_blank">Brenner on Safety Blog</a></p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Product Safety Expert. All rights reserved.</p>
+        <p>Product Safety Expert is a service of RFBrenner LLC</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/shared/js/nav.js"></script>
+  <script>
+    if (window.location.search.includes('sent=1')) {
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('contact-form').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
